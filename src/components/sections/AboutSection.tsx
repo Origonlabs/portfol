@@ -9,8 +9,8 @@ const experience = [
   {
     year: '2021 - Present',
     role: 'Senior Frontend Developer',
-    company: 'Innovate Inc.',
-    description: 'Led the development of scalable web applications, focusing on performance and user experience. Mentored junior developers and championed modern frontend practices.',
+    company: 'Opendex Cloud Platform',
+    description: 'Actualmente trabajo en proyectos para Opendex Cloud Platform, liderando el desarrollo de aplicaciones web escalables y centradas en la experiencia del usuario.',
   },
   {
     year: '2019 - 2021',
