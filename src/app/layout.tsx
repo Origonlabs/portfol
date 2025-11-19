@@ -4,6 +4,8 @@ import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { cn } from '@/lib/utils';
+import ChatWidget from '@/components/ChatWidget';
+import { MotionConfig } from 'framer-motion';
 
 export const metadata: Metadata = {
   title: 'Portfolio Dynamica | Expert Web Developer',
@@ -59,10 +61,13 @@ export default function RootLayout({
         />
       </head>
       <body className={cn('font-body antialiased')}>
-        <Header />
-        <main className="overflow-x-hidden">{children}</main>
-        <Footer />
-        <Toaster />
+        <MotionConfig reducedMotion="user">
+          <Header />
+          <main className="overflow-x-hidden">{children}</main>
+          <Footer />
+          <ChatWidget />
+          <Toaster />
+        </MotionConfig>
       </body>
     </html>
   );
