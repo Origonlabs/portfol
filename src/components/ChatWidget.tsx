@@ -1,15 +1,24 @@
 'use client';
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { MessageSquare, X, Send } from 'lucide-react';
+import { MessageSquare, X, Send, Bot } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Badge } from './ui/badge';
+import { chat, type ChatInput, type ChatOutput } from '@/ai/flows/chat-flow';
+import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
+import { cn } from '@/lib/utils';
+
+type Message = {
+  id: number;
+  text: string;
+  sender: 'user' | 'bot';
+};
 
 const ChatWidget = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState([
+  const [messages, setMessages] = useState<Message[]>([
     {
       id: 1,
       text: '¡Hola! Soy tu asistente virtual. ¿Cómo puedo ayudarte hoy?',
@@ -17,28 +26,50 @@ const ChatWidget = () => {
     },
   ]);
   const [inputValue, setInputValue] = useState('');
+  const [isTyping, setIsTyping] = useState(false);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages, isTyping]);
+
 
   const toggleChat = () => {
     setIsOpen(!isOpen);
   };
 
-  const handleSendMessage = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSendMessage = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (inputValue.trim() === '') return;
+    if (inputValue.trim() === '' || isTyping) return;
 
-    const userMessage = { id: Date.now(), text: inputValue, sender: 'user' };
+    const userMessage: Message = { id: Date.now(), text: inputValue, sender: 'user' };
     setMessages((prev) => [...prev, userMessage]);
     setInputValue('');
+    setIsTyping(true);
 
-    // Simulate bot response
-    setTimeout(() => {
-      const botResponse = {
-        id: Date.now() + 1,
-        text: 'Gracias por tu mensaje. Estoy procesando tu solicitud.',
-        sender: 'bot',
-      };
-      setMessages((prev) => [...prev, botResponse]);
-    }, 1000);
+    try {
+        const response: ChatOutput = await chat({ message: inputValue });
+        const botResponse: Message = {
+            id: Date.now() + 1,
+            text: response.message,
+            sender: 'bot',
+        };
+        setMessages((prev) => [...prev, botResponse]);
+    } catch (error) {
+        console.error("Error getting bot response:", error);
+        const errorResponse: Message = {
+            id: Date.now() + 1,
+            text: "Lo siento, algo salió mal. Por favor, inténtalo de nuevo.",
+            sender: 'bot',
+        };
+        setMessages((prev) => [...prev, errorResponse]);
+    } finally {
+        setIsTyping(false);
+    }
   };
 
   return (
@@ -93,23 +124,48 @@ const ChatWidget = () => {
                   {messages.map((message) => (
                     <div
                       key={message.id}
-                      className={`flex ${
-                        message.sender === 'bot'
-                          ? 'justify-start'
-                          : 'justify-end'
-                      }`}
+                      className={cn(
+                        'flex items-end gap-2',
+                        message.sender === 'user' ? 'justify-end' : 'justify-start'
+                      )}
                     >
+                      {message.sender === 'bot' && (
+                        <Avatar className="h-8 w-8">
+                          <AvatarFallback><Bot className="h-5 w-5 text-primary"/></AvatarFallback>
+                        </Avatar>
+                      )}
                       <div
-                        className={`max-w-[80%] p-3 rounded-lg text-sm ${
+                        className={cn(
+                          'max-w-[80%] p-3 rounded-lg text-sm',
                           message.sender === 'bot'
                             ? 'bg-secondary text-secondary-foreground rounded-bl-none'
                             : 'bg-primary text-primary-foreground rounded-br-none'
-                        }`}
+                        )}
                       >
                         {message.text}
                       </div>
+                       {message.sender === 'user' && (
+                        <Avatar className="h-8 w-8">
+                          <AvatarFallback>U</AvatarFallback>
+                        </Avatar>
+                      )}
                     </div>
                   ))}
+                   {isTyping && (
+                    <div className="flex items-end gap-2 justify-start">
+                        <Avatar className="h-8 w-8">
+                          <AvatarFallback><Bot className="h-5 w-5 text-primary"/></AvatarFallback>
+                        </Avatar>
+                      <div className="bg-secondary text-secondary-foreground p-3 rounded-lg rounded-bl-none text-sm">
+                        <div className="flex items-center gap-1">
+                          <span className="h-2 w-2 bg-muted-foreground rounded-full animate-bounce [animation-delay:-0.3s]"></span>
+                          <span className="h-2 w-2 bg-muted-foreground rounded-full animate-bounce [animation-delay:-0.15s]"></span>
+                          <span className="h-2 w-2 bg-muted-foreground rounded-full animate-bounce"></span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                  <div ref={messagesEndRef} />
                 </div>
                 <div className="border-t p-4">
                   <form onSubmit={handleSendMessage} className="flex gap-2">
@@ -119,8 +175,9 @@ const ChatWidget = () => {
                       placeholder="Escribe tu mensaje..."
                       className="flex-grow"
                       autoComplete="off"
+                      disabled={isTyping}
                     />
-                    <Button type="submit" size="icon" aria-label="Enviar mensaje">
+                    <Button type="submit" size="icon" aria-label="Enviar mensaje" disabled={isTyping}>
                       <Send className="w-5 h-5" />
                     </Button>
                   </form>
