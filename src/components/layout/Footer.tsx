@@ -57,7 +57,7 @@ const Footer = () => {
             ))}
           </div>
           <p className="text-sm text-muted-foreground text-center md:text-right">
-            &copy; {new Date().getFullYear()} Portfolio Dynamica. All Rights Reserved.
+            &copy; {new Date().getFullYear()} Desarrollado por Opendex.
           </p>
         </div>
       </div>
