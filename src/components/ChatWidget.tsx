@@ -21,7 +21,7 @@ const ChatWidget = () => {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: 1,
-      text: '¡Hola! Soy tu asistente virtual. ¿Cómo puedo ayudarte hoy?',
+      text: 'Hello! I am your virtual assistant. How can I help you today?',
       sender: 'bot',
     },
   ]);
@@ -63,7 +63,7 @@ const ChatWidget = () => {
         console.error("Error getting bot response:", error);
         const errorResponse: Message = {
             id: Date.now() + 1,
-            text: "Lo siento, algo salió mal. Por favor, inténtalo de nuevo.",
+            text: "I'm sorry, something went wrong. Please try again.",
             sender: 'bot',
         };
         setMessages((prev) => [...prev, errorResponse]);
@@ -86,7 +86,7 @@ const ChatWidget = () => {
               <Button
                 onClick={toggleChat}
                 className="rounded-full w-16 h-16 shadow-lg bg-primary hover:bg-primary/90 flex items-center justify-center"
-                aria-label="Abrir chat"
+                aria-label="Open Chat"
               >
                 <MessageSquare className="w-8 h-8 text-primary-foreground" />
               </Button>
@@ -112,10 +112,10 @@ const ChatWidget = () => {
                     <Badge className="absolute -top-1 -right-1 h-3 w-3 p-0 bg-green-500 border-2 border-background"></Badge>
                   </div>
                   <CardTitle className="text-lg font-bold text-foreground">
-                    Asistente Virtual
+                    Virtual Assistant
                   </CardTitle>
                 </div>
-                <Button variant="ghost" size="icon" onClick={toggleChat} aria-label="Cerrar chat">
+                <Button variant="ghost" size="icon" onClick={toggleChat} aria-label="Close Chat">
                   <X className="w-5 h-5" />
                 </Button>
               </CardHeader>
@@ -172,12 +172,12 @@ const ChatWidget = () => {
                     <Input
                       value={inputValue}
                       onChange={(e) => setInputValue(e.target.value)}
-                      placeholder="Escribe tu mensaje..."
+                      placeholder="Type your message..."
                       className="flex-grow"
                       autoComplete="off"
                       disabled={isTyping}
                     />
-                    <Button type="submit" size="icon" aria-label="Enviar mensaje" disabled={isTyping}>
+                    <Button type="submit" size="icon" aria-label="Send Message" disabled={isTyping}>
                       <Send className="w-5 h-5" />
                     </Button>
                   </form>
