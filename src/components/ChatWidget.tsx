@@ -21,7 +21,7 @@ const ChatWidget = () => {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: 1,
-      text: 'Hello! I am your virtual assistant. How can I help you today?',
+      text: '¡Hola! Soy tu asistente virtual. ¿Cómo puedo ayudarte hoy?',
       sender: 'bot',
     },
   ]);
@@ -63,7 +63,7 @@ const ChatWidget = () => {
         console.error("Error getting bot response:", error);
         const errorResponse: Message = {
             id: Date.now() + 1,
-            text: "I'm sorry, something went wrong. Please try again.",
+            text: "Lo siento, algo salió mal. Por favor, inténtalo de nuevo.",
             sender: 'bot',
         };
         setMessages((prev) => [...prev, errorResponse]);
@@ -108,12 +108,17 @@ const ChatWidget = () => {
               <CardHeader className="flex flex-row items-center justify-between p-4 bg-primary/10">
                 <div className="flex items-center gap-3">
                   <div className="relative">
-                    <MessageSquare className="w-8 h-8 text-primary" />
-                    <Badge className="absolute -top-1 -right-1 h-3 w-3 p-0 bg-green-500 border-2 border-background"></Badge>
+                    <Avatar className="h-10 w-10 border-2 border-primary/50">
+                      <AvatarFallback className="bg-primary/20"><Bot className="h-6 w-6 text-primary"/></AvatarFallback>
+                    </Avatar>
+                    <Badge className="absolute bottom-0 right-0 h-3 w-3 p-0 bg-green-500 border-2 border-background"></Badge>
                   </div>
-                  <CardTitle className="text-lg font-bold text-foreground">
-                    Virtual Assistant
-                  </CardTitle>
+                  <div >
+                    <CardTitle className="text-lg font-bold text-foreground">
+                      Asistente Virtual
+                    </CardTitle>
+                    <p className="text-xs text-muted-foreground">En línea</p>
+                  </div>
                 </div>
                 <Button variant="ghost" size="icon" onClick={toggleChat} aria-label="Close Chat">
                   <X className="w-5 h-5" />
@@ -122,8 +127,11 @@ const ChatWidget = () => {
               <CardContent className="p-0">
                 <div className="h-96 overflow-y-auto p-4 flex flex-col gap-4">
                   {messages.map((message) => (
-                    <div
+                    <motion.div
                       key={message.id}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.3 }}
                       className={cn(
                         'flex items-end gap-2',
                         message.sender === 'user' ? 'justify-end' : 'justify-start'
@@ -136,7 +144,7 @@ const ChatWidget = () => {
                       )}
                       <div
                         className={cn(
-                          'max-w-[80%] p-3 rounded-lg text-sm',
+                          'max-w-[80%] p-3 rounded-2xl text-sm shadow-md',
                           message.sender === 'bot'
                             ? 'bg-secondary text-secondary-foreground rounded-bl-none'
                             : 'bg-primary text-primary-foreground rounded-br-none'
@@ -149,35 +157,38 @@ const ChatWidget = () => {
                           <AvatarFallback>U</AvatarFallback>
                         </Avatar>
                       )}
-                    </div>
+                    </motion.div>
                   ))}
                    {isTyping && (
-                    <div className="flex items-end gap-2 justify-start">
+                    <motion.div 
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="flex items-end gap-2 justify-start">
                         <Avatar className="h-8 w-8">
                           <AvatarFallback><Bot className="h-5 w-5 text-primary"/></AvatarFallback>
                         </Avatar>
-                      <div className="bg-secondary text-secondary-foreground p-3 rounded-lg rounded-bl-none text-sm">
+                      <div className="bg-secondary text-secondary-foreground p-3 rounded-2xl rounded-bl-none text-sm shadow-md">
                         <div className="flex items-center gap-1">
                           <span className="h-2 w-2 bg-muted-foreground rounded-full animate-bounce [animation-delay:-0.3s]"></span>
                           <span className="h-2 w-2 bg-muted-foreground rounded-full animate-bounce [animation-delay:-0.15s]"></span>
                           <span className="h-2 w-2 bg-muted-foreground rounded-full animate-bounce"></span>
                         </div>
                       </div>
-                    </div>
+                    </motion.div>
                   )}
                   <div ref={messagesEndRef} />
                 </div>
-                <div className="border-t p-4">
+                <div className="border-t p-4 bg-background/50">
                   <form onSubmit={handleSendMessage} className="flex gap-2">
                     <Input
                       value={inputValue}
                       onChange={(e) => setInputValue(e.target.value)}
-                      placeholder="Type your message..."
-                      className="flex-grow"
+                      placeholder="Escribe un mensaje..."
+                      className="flex-grow bg-background"
                       autoComplete="off"
                       disabled={isTyping}
                     />
-                    <Button type="submit" size="icon" aria-label="Send Message" disabled={isTyping}>
+                    <Button type="submit" size="icon" aria-label="Send Message" disabled={isTyping || !inputValue.trim()}>
                       <Send className="w-5 h-5" />
                     </Button>
                   </form>
