@@ -10,8 +10,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['"Red Hat Display"', 'sans-serif'],
-        headline: ['"Red Hat Display"', 'sans-serif'],
+        body: ['Inter', 'sans-serif'],
+        headline: ['Inter', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {
@@ -94,6 +94,12 @@ export default {
           '100%': { backgroundPosition: '0% 50%' },
         },
       },
+      backgroundImage: {
+        'grid-white/[0.05]': 'linear-gradient(90deg, hsla(0, 0%, 100%, .05) 1px, transparent 0), linear-gradient(180deg, hsla(0, 0%, 100%, .05) 1px, transparent 0)'
+      },
+       backgroundSize: {
+        'grid-white/[0.05]': '30px 30px'
+       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',

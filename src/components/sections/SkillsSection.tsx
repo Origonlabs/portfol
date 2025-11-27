@@ -13,12 +13,7 @@ import {
 import ReactIcon from '../icons/ReactIcon';
 import NextJsIcon from '../icons/NextJsIcon';
 import TypeScriptIcon from '../icons/TypeScriptIcon';
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import AnimatedText from '../ui/AnimatedText';
 
 
 const skillCategories = [
@@ -73,21 +68,10 @@ const SkillsSection = () => {
 
   useGSAP(
     () => {
-      gsap.from('.skill-category', {
-        opacity: 0,
-        y: 50,
-        stagger: 0.2,
-        duration: 0.8,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: 'top 80%',
-        },
-      });
-
       gsap.from('.skill-item', {
         opacity: 0,
-        scale: 0.5,
+        scale: 0.8,
+        y: 20,
         stagger: 0.05,
         duration: 0.5,
         ease: 'power2.out',
@@ -103,32 +87,22 @@ const SkillsSection = () => {
   return (
     <section id="skills" ref={containerRef} className="py-20 md:py-32">
       <div className="container mx-auto px-4">
-        <h2 className="font-headline text-4xl md:text-5xl font-bold mb-12 text-center">
-          My Tech Stack
-        </h2>
-        <div className="skills-grid space-y-12">
+        <AnimatedText
+            el="h2"
+            text="My Tech Stack"
+            className="font-headline text-3xl md:text-4xl font-bold mb-12 tracking-tight text-center"
+        />
+        <div className="skills-grid grid grid-cols-2 md:grid-cols-4 gap-8">
           {skillCategories.map((category) => (
             <div key={category.name} className="skill-category">
-              <div className="flex items-center gap-4 mb-6">
-                <category.icon className="h-8 w-8 text-primary" />
-                <h3 className="font-headline text-2xl md:text-3xl font-bold">{category.name}</h3>
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
-                <TooltipProvider>
+              <h3 className="font-semibold text-lg text-foreground mb-4">{category.name}</h3>
+              <div className="space-y-4">
                   {category.skills.map((skill) => (
-                    <Tooltip key={skill.name}>
-                      <TooltipTrigger asChild>
-                        <div className="skill-item flex flex-col items-center justify-center gap-3 p-4 rounded-lg glass-card transition-transform duration-300 hover:-translate-y-2 hover:shadow-2xl cursor-pointer">
-                          <skill.icon className="h-10 w-10" style={{ color: skill.color || 'currentColor' }}/>
-                          <p className="text-sm font-medium text-center text-muted-foreground">{skill.name}</p>
-                        </div>
-                      </TooltipTrigger>
-                      <TooltipContent>
-                        <p>{skill.name}</p>
-                      </TooltipContent>
-                    </Tooltip>
+                    <div key={skill.name} className="skill-item flex items-center gap-3">
+                      <skill.icon className="h-5 w-5" style={{ color: skill.color || 'hsl(var(--muted-foreground))' }}/>
+                      <p className="text-sm font-medium text-muted-foreground">{skill.name}</p>
+                    </div>
                   ))}
-                </TooltipProvider>
               </div>
             </div>
           ))}

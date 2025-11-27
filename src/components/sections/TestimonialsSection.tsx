@@ -1,17 +1,20 @@
 'use client';
-import { useRef, useEffect } from 'react';
+import { useRef } from 'react';
 import Image from 'next/image';
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
-  type CarouselApi,
+  CarouselNext,
+  CarouselPrevious,
 } from '@/components/ui/carousel';
 import Autoplay from 'embla-carousel-autoplay';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Card } from '@/components/ui/card';
 import { Quote } from 'lucide-react';
 import { gsap, useGSAP } from '@/lib/gsap';
+import AnimatedText from '../ui/AnimatedText';
+
 
 const testimonials = [
   {
@@ -38,7 +41,7 @@ const TestimonialsSection = () => {
   const containerRef = useRef<HTMLElement>(null);
 
   useGSAP(() => {
-    gsap.from(containerRef.current, {
+    gsap.from('.testimonial-card', {
       opacity: 0,
       y: 50,
       duration: 1,
@@ -53,22 +56,23 @@ const TestimonialsSection = () => {
   return (
     <section id="testimonials" ref={containerRef} className="py-20 md:py-32">
       <div className="container mx-auto px-4">
-        <h2 className="font-headline text-4xl md:text-5xl font-bold mb-12 text-center">
-          What My Clients Say
-        </h2>
+        <AnimatedText
+            el="h2"
+            text="What My Clients Say"
+            className="font-headline text-3xl md:text-4xl font-bold mb-12 tracking-tight text-center"
+        />
         <Carousel
           plugins={[Autoplay({ delay: 5000, stopOnInteraction: true })]}
-          className="w-full max-w-4xl mx-auto"
+          className="w-full max-w-4xl mx-auto testimonial-card"
           opts={{ loop: true }}
         >
           <CarouselContent>
             {testimonials.map((testimonial, index) => (
               <CarouselItem key={index}>
                 <div className="p-1">
-                  <Card className="glass-card overflow-hidden shadow-xl">
+                  <Card className="bg-transparent border-0 shadow-none">
                     <div className="p-8 md:p-12 text-center">
-                      <Quote className="h-10 w-10 text-primary mx-auto mb-6" />
-                      <p className="text-lg md:text-xl font-medium text-foreground italic">
+                      <p className="text-xl md:text-2xl font-medium text-foreground">
                         "{testimonial.quote}"
                       </p>
                       <div className="mt-8 flex items-center justify-center gap-4">
@@ -76,14 +80,14 @@ const TestimonialsSection = () => {
                           <Image
                             src={testimonial.image.imageUrl}
                             alt={testimonial.name}
-                            width={56}
-                            height={56}
+                            width={40}
+                            height={40}
                             className="rounded-full"
                             data-ai-hint={testimonial.image.imageHint}
                           />
                         )}
                         <div>
-                          <h4 className="font-bold text-lg text-primary-foreground">
+                          <h4 className="font-semibold text-base text-foreground">
                             {testimonial.name}
                           </h4>
                           <p className="text-sm text-muted-foreground">
@@ -97,6 +101,8 @@ const TestimonialsSection = () => {
               </CarouselItem>
             ))}
           </CarouselContent>
+          <CarouselPrevious className="hidden sm:flex" />
+          <CarouselNext className="hidden sm:flex" />
         </Carousel>
       </div>
     </section>

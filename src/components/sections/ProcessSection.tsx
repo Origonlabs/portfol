@@ -2,36 +2,37 @@
 import { useRef } from 'react';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { Search, PenTool, Code, TestTube2, Rocket } from 'lucide-react';
+import AnimatedText from '../ui/AnimatedText';
 
 const processSteps = [
   {
     step: '01',
-    title: 'Research & Discovery',
-    description: 'We start by understanding your vision, goals, and target audience to lay a solid foundation for the project.',
+    title: 'Discovery',
+    description: 'We start by understanding your vision, goals, and target audience.',
     icon: Search,
   },
   {
     step: '02',
-    title: 'UX/UI Design',
-    description: 'I design intuitive and visually stunning interfaces, focusing on user experience and creating a seamless digital journey.',
+    title: 'Design',
+    description: 'I design intuitive and visually stunning interfaces, focusing on user experience.',
     icon: PenTool,
   },
   {
     step: '03',
     title: 'Development',
-    description: 'Using modern technologies, I write clean, efficient, and scalable code to bring the designs to life.',
+    description: 'Using modern technologies, I write clean, efficient, and scalable code.',
     icon: Code,
   },
   {
     step: '04',
-    title: 'Testing & QA',
-    description: 'Rigorous testing is conducted across devices and browsers to ensure a bug-free, high-performance final product.',
+    title: 'Testing',
+    description: 'Rigorous testing is conducted to ensure a bug-free, high-performance product.',
     icon: TestTube2,
   },
   {
     step: '05',
-    title: 'Deployment & Launch',
-    description: 'I handle the deployment process, ensuring a smooth launch and providing support for a successful release.',
+    title: 'Deployment',
+    description: 'I handle the deployment process, ensuring a smooth launch and successful release.',
     icon: Rocket,
   },
 ];
@@ -57,29 +58,28 @@ const ProcessSection = () => {
   );
 
   return (
-    <section id="process" ref={containerRef} className="py-20 md:py-32 bg-secondary">
+    <section id="process" ref={containerRef} className="py-20 md:py-32">
       <div className="container mx-auto px-4">
-        <h2 className="font-headline text-4xl md:text-5xl font-bold mb-16 text-center">
-          My Work Process
-        </h2>
-        <div className="relative">
-          <div className="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-primary/20 -translate-y-1/2"></div>
-          <div className="grid md:grid-cols-5 gap-8">
+        <AnimatedText
+            el="h2"
+            text="My Work Process"
+            className="font-headline text-3xl md:text-4xl font-bold mb-16 tracking-tight text-center"
+        />
+        <div className="grid md:grid-cols-5 gap-8">
             {processSteps.map((item) => (
-              <div key={item.step} className="process-step text-center group">
-                <div className="relative inline-flex items-center justify-center">
-                  <div className="w-24 h-24 rounded-full bg-background flex items-center justify-center border-4 border-primary/20 group-hover:border-primary transition-colors duration-300 transform group-hover:scale-110">
-                    <item.icon className="h-10 w-10 text-primary" />
+              <div key={item.step} className="process-step text-left group p-6 rounded-lg transition-colors hover:bg-secondary">
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="w-12 h-12 rounded-lg bg-secondary flex items-center justify-center border border-border group-hover:bg-background">
+                    <item.icon className="h-6 w-6 text-muted-foreground" />
                   </div>
-                  <span className="absolute -top-3 -right-3 flex items-center justify-center w-10 h-10 rounded-full bg-primary text-primary-foreground font-bold font-headline">
+                   <span className="font-mono text-2xl font-bold text-muted-foreground">
                     {item.step}
                   </span>
                 </div>
-                <h3 className="font-headline text-xl font-bold mt-6 mb-2">{item.title}</h3>
-                <p className="text-muted-foreground">{item.description}</p>
+                <h3 className="font-semibold text-lg text-foreground mb-2">{item.title}</h3>
+                <p className="text-muted-foreground text-sm">{item.description}</p>
               </div>
             ))}
-          </div>
         </div>
       </div>
     </section>

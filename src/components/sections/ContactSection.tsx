@@ -24,18 +24,8 @@ type ContactFormData = z.infer<typeof contactSchema>;
 
 function SubmitButton() {
   const { pending } = useFormStatus();
-  const buttonRef = useRef<HTMLButtonElement>(null);
-
-  useGSAP(() => {
-    if (pending) {
-      gsap.to(buttonRef.current, { scale: 0.95, duration: 0.2, ease: 'power2.in' });
-    } else {
-      gsap.to(buttonRef.current, { scale: 1, duration: 0.5, ease: 'elastic.out(1, 0.3)' });
-    }
-  }, [pending]);
-
   return (
-    <Button ref={buttonRef} type="submit" size="lg" disabled={pending}>
+    <Button type="submit" size="lg" disabled={pending}>
       {pending ? 'Sending...' : 'Send Message'}
       <Send className="ml-2 h-4 w-4" />
     </Button>
@@ -45,6 +35,7 @@ function SubmitButton() {
 const ContactSection = () => {
   const { toast } = useToast();
   const containerRef = useRef<HTMLElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
 
   const initialState: FormState = {
     message: '',
@@ -54,6 +45,7 @@ const ContactSection = () => {
 
   const {
     register,
+    reset,
     formState: { errors },
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
@@ -67,6 +59,7 @@ const ContactSection = () => {
           title: 'Success!',
           description: state.message,
         });
+        reset();
       } else {
         toast({
           title: 'Error',
@@ -75,19 +68,17 @@ const ContactSection = () => {
         });
       }
     }
-  }, [state, toast]);
+  }, [state, toast, reset]);
   
   useGSAP(() => {
-    gsap.from('.contact-form-field', {
-      opacity: 0,
-      y: 30,
-      stagger: 0.1,
-      duration: 0.6,
-      ease: 'power2.out',
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: 'top 70%',
-      }
+    gsap.from(containerRef.current, {
+        opacity: 0,
+        y: 50,
+        scrollTrigger: {
+            trigger: containerRef.current,
+            start: 'top 80%',
+            toggleActions: 'play none none none',
+        }
     });
   }, { scope: containerRef });
 
@@ -97,20 +88,20 @@ const ContactSection = () => {
         <div className="max-w-3xl mx-auto text-center">
           <AnimatedText
             el="h2"
-            text="Let's Build Something Amazing Together"
-            className="font-headline text-4xl md:text-5xl font-bold mb-4"
+            text="Let's Build Something Amazing"
+            className="font-headline text-3xl md:text-4xl font-bold mb-4 tracking-tight"
           />
           <p className="text-lg text-muted-foreground mb-12">
             Have a project in mind or just want to say hello? Drop me a line.
           </p>
         </div>
 
-        <form action={formAction} className="max-w-xl mx-auto space-y-6">
+        <form ref={formRef} action={formAction} className="max-w-xl mx-auto space-y-4">
           <div className="contact-form-field">
             <Input
               {...register('name')}
               placeholder="Your Name"
-              className="h-12 text-base"
+              className="h-12 text-base bg-secondary border-border"
               aria-invalid={!!errors.name || !!state.errors?.name}
             />
             {(errors.name || state.errors?.name) && (
@@ -122,7 +113,7 @@ const ContactSection = () => {
               {...register('email')}
               type="email"
               placeholder="Your Email"
-              className="h-12 text-base"
+              className="h-12 text-base bg-secondary border-border"
               aria-invalid={!!errors.email || !!state.errors?.email}
             />
             {(errors.email || state.errors?.email) && (
@@ -134,14 +125,14 @@ const ContactSection = () => {
               {...register('message')}
               placeholder="Your Message"
               rows={6}
-              className="text-base"
+              className="text-base bg-secondary border-border"
               aria-invalid={!!errors.message || !!state.errors?.message}
             />
             {(errors.message || state.errors?.message) && (
               <p className="text-destructive text-sm mt-2">{errors.message?.message || state.errors?.message?.[0]}</p>
             )}
           </div>
-          <div className="text-center contact-form-field">
+          <div className="text-center contact-form-field pt-4">
             <SubmitButton />
           </div>
         </form>

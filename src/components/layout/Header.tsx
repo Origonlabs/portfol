@@ -20,12 +20,23 @@ const navLinks = [
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      setScrolled(window.scrollY > 20);
     };
     window.addEventListener('scroll', handleScroll);
+    handleScroll(); // Check on mount
+    
+    gsap.from(headerRef.current, {
+        y: -100,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out',
+        delay: 0.5,
+    });
+
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -40,35 +51,49 @@ const Header = () => {
 
   return (
     <header
+      ref={headerRef}
       className={cn(
         'fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out',
-        scrolled ? 'bg-background/80 backdrop-blur-lg border-b border-border/20 shadow-md' : 'bg-transparent'
+        scrolled ? 'bg-background/80 backdrop-blur-sm border-b border-border' : 'bg-transparent'
       )}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex h-20 items-center justify-between">
+        <div className="flex h-16 items-center justify-between">
           <Link href="/" passHref>
             <div className="flex items-center gap-2 cursor-pointer group">
-              <Code2 className="h-8 w-8 text-primary transition-transform duration-300 group-hover:rotate-[-15deg]" />
-              <span className="text-xl font-bold font-headline tracking-tight text-foreground group-hover:text-primary transition-colors">
+               <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="text-foreground"
+                >
+                  <path
+                    fillRule="evenodd"
+                    clipRule="evenodd"
+                    d="M12 2L2 7V17L12 22L22 17V7L12 2ZM12 4.236L4.236 8.118V15.882L12 19.764L19.764 15.882V8.118L12 4.236Z"
+                    fill="currentColor"
+                  />
+                </svg>
+              <span className="text-md font-bold tracking-tight text-foreground group-hover:text-primary-foreground transition-colors">
                 Portfolio Dynamica
               </span>
             </div>
           </Link>
 
-          <nav className="hidden md:flex items-center space-x-2">
+          <nav className="hidden md:flex items-center space-x-1">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
                 onClick={(e) => handleNavLinkClick(e, link.href)}
-                className="relative px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground group"
+                className="px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground rounded-md"
               >
                 {link.name}
-                <span className="absolute bottom-0 left-0 w-full h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-center duration-300 ease-out"></span>
               </a>
             ))}
-             <Button asChild className="ml-4">
+             <Button asChild variant="ghost" className="ml-4">
               <a href="#contact" onClick={(e) => handleNavLinkClick(e, '#contact')}>Let's Talk</a>
             </Button>
           </nav>
@@ -88,7 +113,7 @@ const Header = () => {
                       key={link.name}
                       href={link.href}
                       onClick={(e) => handleNavLinkClick(e, link.href)}
-                      className="text-lg font-medium text-foreground hover:text-primary"
+                      className="text-lg font-medium text-foreground hover:text-primary-foreground"
                     >
                       {link.name}
                     </a>

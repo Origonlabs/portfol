@@ -8,27 +8,24 @@ interface AnimatedTextProps {
   el?: keyof React.JSX.IntrinsicElements;
   className?: string;
   stagger?: number;
-  y?: number;
 }
 
 const AnimatedText: React.FC<AnimatedTextProps> = ({
   text,
   el: Wrapper = 'p',
   className,
-  stagger = 0.05,
-  y = 10,
+  stagger = 0.01,
 }) => {
-  const containerRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLElement>(null);
 
   useGSAP(
     () => {
       if (containerRef.current) {
-        gsap.from(containerRef.current.children, {
-          y: y,
-          opacity: 0,
+        gsap.from(containerRef.current.querySelectorAll('.char'), {
+          yPercent: 120,
           stagger: stagger,
-          ease: 'power2.out',
-          duration: 0.8,
+          ease: 'power3.out',
+          duration: 1,
           scrollTrigger: {
             trigger: containerRef.current,
             start: 'top 90%',
@@ -40,15 +37,19 @@ const AnimatedText: React.FC<AnimatedTextProps> = ({
     { scope: containerRef }
   );
 
-  return (
-    <Wrapper ref={containerRef} className={className}>
-      {text.split(' ').map((word, index) => (
-        <span key={index} className="inline-block overflow-hidden">
-          <span className="inline-block translate-y-full">
-            {word}&nbsp;
-          </span>
+  const words = text.split(' ').map((word, wordIndex, wordsArray) => (
+    <span key={wordIndex} className="word inline-block mr-[0.25em]">
+      {word.split('').map((char, charIndex) => (
+        <span key={charIndex} className="char-container inline-block overflow-hidden">
+          <span className="char inline-block">{char}</span>
         </span>
       ))}
+    </span>
+  ));
+
+  return (
+    <Wrapper ref={containerRef} className={className}>
+      {words}
     </Wrapper>
   );
 };
