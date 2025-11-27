@@ -18,47 +18,47 @@ import AnimatedText from '../ui/AnimatedText';
 
 const skillCategories = [
   {
-    name: 'Frontend',
+    name: 'Sistemas de Experiencia',
     icon: Palette,
     skills: [
-      { name: 'React', icon: ReactIcon },
-      { name: 'Next.js', icon: NextJsIcon },
-      { name: 'TypeScript', icon: TypeScriptIcon },
-      { name: 'JavaScript ES6+', icon: TerminalSquare, color: "#f7df1e" },
-      { name: 'HTML5 & CSS3', icon: Code, color: "#e34f26" },
-      { name: 'Tailwind CSS', icon: TerminalSquare, color: "#06b6d4" },
+      { name: 'Next.js App Router', icon: NextJsIcon },
+      { name: 'Tokens de diseño y theming', icon: Sparkles },
+      { name: 'Motion (GSAP / Framer)', icon: Sparkles },
+      { name: 'Superficies 3D y WebGL', icon: Sparkles },
+      { name: 'Plataformas de contenido (Sanity / Contentful)', icon: TerminalSquare },
     ],
   },
   {
-    name: 'Backend',
-    icon: Database,
-    skills: [
-      { name: 'Node.js', icon: TerminalSquare, color: "#8cc84b" },
-      { name: 'Express.js', icon: TerminalSquare, color: "#ffffff" },
-      { name: 'GraphQL', icon: TerminalSquare, color: "#e10098" },
-      { name: 'PostgreSQL', icon: Database, color: "#336791" },
-      { name: 'MongoDB', icon: Database, color: "#47a248" },
-      { name: 'Prisma', icon: Database, color: "#2d3748" },
-    ],
-  },
-  {
-    name: 'Animation & Design',
-    icon: Sparkles,
-    skills: [
-      { name: 'GSAP', icon: Sparkles, color: "#88ce02" },
-      { name: 'Framer Motion', icon: Sparkles, color: "#0055ff" },
-      { name: 'Three.js', icon: Sparkles, color: "#ffffff" },
-      { name: 'Figma', icon: Figma, color: "#f24e1e" },
-    ],
-  },
-  {
-    name: 'Cloud & DevOps',
+    name: 'Ingeniería de Plataforma',
     icon: Cloud,
     skills: [
-      { name: 'Vercel', icon: Cloud, color: "#ffffff" },
-      { name: 'Docker', icon: Cloud, color: '#2496ed'},
-      { name: 'AWS', icon: Cloud, color: '#FF9900' },
-      { name: 'Git & GitHub', icon: Code, color: '#f05033' },
+      { name: 'Edge Middleware & Config', icon: Cloud },
+      { name: 'Orquestación serverless', icon: TerminalSquare },
+      { name: 'Streaming de datos (PlanetScale / Neon / KV)', icon: Database },
+      { name: 'Observabilidad y trazas', icon: TerminalSquare },
+      { name: 'Infraestructura CI/CD + previews', icon: Cloud },
+    ],
+  },
+  {
+    name: 'Capa de Inteligencia',
+    icon: Sparkles,
+    skills: [
+      { name: 'Vercel AI SDK / Genkit', icon: Sparkles },
+      { name: 'Personalización en el edge', icon: Sparkles },
+      { name: 'Experimentación y feature flags', icon: TerminalSquare },
+      { name: 'Búsqueda y recomendaciones', icon: Database },
+      { name: 'Guardrails y evaluación de LLM', icon: TerminalSquare },
+    ],
+  },
+  {
+    name: 'Oficio y Colaboración',
+    icon: Code,
+    skills: [
+      { name: 'TypeScript en todo el stack', icon: TypeScriptIcon },
+      { name: 'Playbooks Diseño <> Dev', icon: Figma },
+      { name: 'Storybook y pruebas visuales', icon: Code },
+      { name: 'Presupuestos de performance', icon: TerminalSquare },
+      { name: 'Barridos de accesibilidad', icon: TerminalSquare },
     ],
   },
 ];
@@ -89,12 +89,12 @@ const SkillsSection = () => {
       <div className="container mx-auto px-4">
         <AnimatedText
             el="h2"
-            text="My Tech Stack"
+            text="Capacidades y Superficies"
             className="font-headline text-3xl md:text-4xl font-bold mb-12 tracking-tight text-center"
         />
-        <div className="skills-grid grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div className="skills-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {skillCategories.map((category) => (
-            <div key={category.name} className="skill-category">
+            <div key={category.name} className="skill-category vercel-panel p-6">
               <h3 className="font-semibold text-lg text-foreground mb-4">{category.name}</h3>
               <div className="space-y-4">
                   {category.skills.map((skill) => (

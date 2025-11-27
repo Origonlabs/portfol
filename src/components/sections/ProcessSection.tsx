@@ -7,32 +7,32 @@ import AnimatedText from '../ui/AnimatedText';
 const processSteps = [
   {
     step: '01',
-    title: 'Discovery',
-    description: 'We start by understanding your vision, goals, and target audience.',
+    title: 'Alinear',
+    description: 'Talleres de visión, métricas de éxito y requisitos de gobernanza documentados en el playbook.',
     icon: Search,
   },
   {
     step: '02',
-    title: 'Design',
-    description: 'I design intuitive and visually stunning interfaces, focusing on user experience.',
+    title: 'Arquitectar',
+    description: 'Definición de arquitectura componible, reglas edge, flujos de datos y guardrails de observabilidad.',
     icon: PenTool,
   },
   {
     step: '03',
-    title: 'Development',
-    description: 'Using modern technologies, I write clean, efficient, and scalable code.',
+    title: 'Prototipar',
+    description: 'Previas casi productivas en máximo dos semanas para evaluar interacciones reales.',
     icon: Code,
   },
   {
     step: '04',
-    title: 'Testing',
-    description: 'Rigorous testing is conducted to ensure a bug-free, high-performance product.',
+    title: 'Robustecer',
+    description: 'Barridos de carga, accesibilidad, seguridad y performance; presupuestos fijados antes del lanzamiento.',
     icon: TestTube2,
   },
   {
     step: '05',
-    title: 'Deployment',
-    description: 'I handle the deployment process, ensuring a smooth launch and successful release.',
+    title: 'Lanzar y Aprender',
+    description: 'Despliegue multirregión, dashboards instrumentados e iteración con experimentos y feedback cualitativo.',
     icon: Rocket,
   },
 ];
@@ -62,12 +62,12 @@ const ProcessSection = () => {
       <div className="container mx-auto px-4">
         <AnimatedText
             el="h2"
-            text="My Work Process"
+            text="Cómo Trabajo"
             className="font-headline text-3xl md:text-4xl font-bold mb-16 tracking-tight text-center"
         />
         <div className="grid md:grid-cols-5 gap-8">
             {processSteps.map((item) => (
-              <div key={item.step} className="process-step text-left group p-6 rounded-lg transition-colors hover:bg-secondary">
+              <div key={item.step} className="process-step vercel-panel text-left group p-6 transition-colors">
                 <div className="flex items-center gap-4 mb-4">
                   <div className="w-12 h-12 rounded-lg bg-secondary flex items-center justify-center border border-border group-hover:bg-background">
                     <item.icon className="h-6 w-6 text-muted-foreground" />

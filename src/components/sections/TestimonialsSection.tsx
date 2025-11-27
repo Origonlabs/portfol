@@ -18,21 +18,21 @@ import AnimatedText from '../ui/AnimatedText';
 
 const testimonials = [
   {
-    name: 'Jane Doe',
-    role: 'CEO, Innovate Inc.',
-    quote: 'Working with them was a game-changer. Their technical expertise and commitment to quality are second to none. Our project was delivered on time and exceeded all expectations.',
+    name: 'Luz Andrade',
+    role: 'CTO, Nova Retail',
+    quote: 'Agrufino tomó una iniciativa clave y la llevó a producción en tiempo récord. Su atención al detalle y compromiso con el rendimiento elevaron el estándar del equipo.',
     image: PlaceHolderImages.find((p) => p.id === 'testimonial-1'),
   },
   {
-    name: 'John Smith',
-    role: 'Product Lead, Creative Solutions',
-    quote: 'An absolute pleasure to collaborate with. They possess a rare combination of design sensibility and engineering prowess that brought our vision to life beautifully.',
+    name: 'Camille Esposito',
+    role: 'Directora de Experiencia Digital, Lumen',
+    quote: 'Se integró con nuestras células, trajo sus rituales y desbloqueó la velocidad que necesitábamos, sin sacrificar accesibilidad ni gobernanza.',
     image: PlaceHolderImages.find((p) => p.id === 'testimonial-2'),
   },
   {
-    name: 'Emily White',
-    role: 'Project Manager, Tech Starters',
-    quote: 'Incredibly professional and reliable. They have a remarkable ability to tackle complex challenges with a positive attitude and deliver outstanding results.',
+    name: 'Kelvin Ngo',
+    role: 'VP de Producto, Afterpay',
+    quote: 'Desde los diagramas hasta el pulido final, Agrufino entregó una experiencia preparada para el edge que hoy impulsa millones de checkouts.',
     image: PlaceHolderImages.find((p) => p.id === 'testimonial-3'),
   },
 ];
@@ -58,7 +58,7 @@ const TestimonialsSection = () => {
       <div className="container mx-auto px-4">
         <AnimatedText
             el="h2"
-            text="What My Clients Say"
+            text="Señales de Socios"
             className="font-headline text-3xl md:text-4xl font-bold mb-12 tracking-tight text-center"
         />
         <Carousel

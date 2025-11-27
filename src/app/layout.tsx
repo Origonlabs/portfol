@@ -8,21 +8,21 @@ import ChatWidget from '@/components/ChatWidget';
 import { MotionConfig } from 'framer-motion';
 
 export const metadata: Metadata = {
-  title: 'Portfolio Dynamica | Expert Web Developer',
+  title: 'Agrufino Guzman | Sistemas, Edge y Producto',
   description:
-    'Professional portfolio of a world-class web developer. Specializing in Next.js, TypeScript, and modern web technologies to build stunning, high-performance applications.',
+    'Portafolio de Agrufino Guzman: diseño y despliegue de sistemas web premium con rendimiento edge, IA y obsesión por el detalle.',
   openGraph: {
-    title: 'Portfolio Dynamica | Expert Web Developer',
+    title: 'Agrufino Guzman | Sistemas, Edge y Producto',
     description:
-      'Explore projects and skills of a creative developer building the future of the web.',
-    url: 'https://portfolio-dynamica-demo.vercel.app', // Placeholder URL
-    siteName: 'Portfolio Dynamica',
+      'Explora cómo Agrufino crea experiencias multisuperficie con precisión, ritmo y pulcritud.',
+    url: 'https://agrufino.dev', // URL de referencia
+    siteName: 'Agrufino Guzman',
     images: [
       {
-        url: 'https://picsum.photos/seed/og-image/1200/630', // Placeholder OG image
+        url: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee',
         width: 1200,
         height: 630,
-        alt: 'Portfolio Dynamica Open Graph Image',
+        alt: 'Vista previa del portafolio de Agrufino Guzman',
       },
     ],
     locale: 'en_US',
@@ -56,7 +56,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>

@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    --background: 210 20% 6%;
     --foreground: 240 10% 3.9%;
     --card: 0 0% 100%;
     --card-foreground: 240 10% 3.9%;
@@ -32,30 +32,30 @@
   }
 
   .dark {
-    --background: 0 0% 0%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 10%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 0 0% 15%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 15%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 15%;
-    --input: 0 0% 15%;
-    --ring: 0 0% 83.1%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
+    --background: 240 12% 4%;
+    --foreground: 0 0% 100%;
+    --card: 240 12% 6%;
+    --card-foreground: 0 0% 100%;
+    --popover: 240 12% 6%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 7%;
+    --secondary: 228 14% 16%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 240 7% 20%;
+    --muted-foreground: 240 5% 64%;
+    --accent: 259 94% 67%;
+    --accent-foreground: 0 0% 7%;
+    --destructive: 0 79% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 9% 18%;
+    --input: 240 9% 18%;
+    --ring: 0 0% 100%;
+    --chart-1: 0 0% 100%;
+    --chart-2: 259 94% 67%;
+    --chart-3: 173 70% 45%;
+    --chart-4: 48 96% 53%;
+    --chart-5: 330 95% 65%;
   }
 }
 
@@ -68,9 +68,60 @@
   }
   body {
     @apply bg-background text-foreground;
+    background-image:
+      radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.08), transparent 45%),
+      radial-gradient(circle at 70% 0%, rgba(138, 92, 246, 0.12), transparent 40%),
+      radial-gradient(circle at 0% 80%, rgba(22, 224, 197, 0.12), transparent 45%),
+      #020202;
+    background-attachment: fixed;
   }
 }
 
 .glass-card {
   @apply bg-secondary/60 backdrop-blur-lg border border-white/10;
+}
+
+.vercel-panel {
+  @apply relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/5 via-white/0 to-white/[0.02];
+}
+
+.hero-gradient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.3), transparent 35%),
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.12), transparent 40%),
+    radial-gradient(circle at bottom left, rgba(236, 72, 153, 0.25), transparent 35%);
+  filter: blur(70px);
+  opacity: 0.8;
+}
+
+.hero-grid::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.5;
+  mask-image: radial-gradient(circle at center, white, transparent 70%);
+}
+
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  opacity: 0.6;
+  filter: blur(0);
+  animation: float 12s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) translateX(0);
+  }
+  50% {
+    transform: translateY(-20px) translateX(10px);
+  }
+  100% {
+    transform: translateY(0) translateX(0);
+  }
 }

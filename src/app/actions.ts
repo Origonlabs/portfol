@@ -3,9 +3,9 @@
 import { z } from 'zod';
 
 const contactSchema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters.'),
-  email: z.string().email('Please enter a valid email address.'),
-  message: z.string().min(10, 'Message must be at least 10 characters.'),
+  name: z.string().min(2, 'El nombre debe tener al menos 2 caracteres.'),
+  email: z.string().email('Por favor ingresa un correo válido.'),
+  message: z.string().min(10, 'El mensaje debe tener al menos 10 caracteres.'),
 });
 
 export type FormState = {
@@ -30,7 +30,7 @@ export async function submitContactForm(
 
   if (!validatedFields.success) {
     return {
-      message: "Validation failed. Please check your input.",
+      message: 'La validación falló. Revisa la información ingresada.',
       success: false,
       errors: validatedFields.error.flatten().fieldErrors,
     };
@@ -42,7 +42,7 @@ export async function submitContactForm(
   console.log(validatedFields.data);
 
   return {
-    message: 'Thank you! Your message has been sent successfully.',
+    message: '¡Gracias! Tu mensaje fue enviado correctamente.',
     success: true,
   };
 }

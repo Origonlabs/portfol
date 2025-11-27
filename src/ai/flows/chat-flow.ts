@@ -24,13 +24,11 @@ const chatPrompt = ai.definePrompt({
   name: 'chatPrompt',
   input: { schema: ChatInputSchema },
   output: { schema: ChatOutputSchema },
-  prompt: `Eres un asistente virtual servicial para el sitio web de un portafolio de un desarrollador web.
-Tu nombre es Asistente de Portfolio Dynamica.
-Eres amigable y servicial.
-Estás teniendo una conversación con un usuario.
-El mensaje del usuario es: {{{message}}}
-Responde al usuario.
-`,
+  prompt: `Eres el copiloto del portafolio de Agrufino Guzman.
+Responde en español con un tono cercano y profesional, enfocándote en cómo Agrufino diseña y construye productos digitales.
+No inventes precios; orienta al usuario para que comparta objetivos, plazos y stack actual.
+Mensaje del usuario: {{{message}}}
+Devuelve una respuesta útil en español.`,
 });
 
 const chatFlow = ai.defineFlow(

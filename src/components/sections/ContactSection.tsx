@@ -15,9 +15,9 @@ import { Send } from 'lucide-react';
 import AnimatedText from '../ui/AnimatedText';
 
 const contactSchema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters.'),
-  email: z.string().email('Please enter a valid email address.'),
-  message: z.string().min(10, 'Message must be at least 10 characters.'),
+  name: z.string().min(2, 'El nombre debe tener al menos 2 caracteres.'),
+  email: z.string().email('Ingresa un correo válido.'),
+  message: z.string().min(10, 'El mensaje debe tener al menos 10 caracteres.'),
 });
 
 type ContactFormData = z.infer<typeof contactSchema>;
@@ -26,7 +26,7 @@ function SubmitButton() {
   const { pending } = useFormStatus();
   return (
     <Button type="submit" size="lg" disabled={pending}>
-      {pending ? 'Sending...' : 'Send Message'}
+      {pending ? 'Enviando...' : 'Enviar briefing'}
       <Send className="ml-2 h-4 w-4" />
     </Button>
   );
@@ -56,7 +56,7 @@ const ContactSection = () => {
     if (state.message) {
       if (state.success) {
         toast({
-          title: 'Success!',
+          title: 'Éxito',
           description: state.message,
         });
         reset();
@@ -88,11 +88,12 @@ const ContactSection = () => {
         <div className="max-w-3xl mx-auto text-center">
           <AnimatedText
             el="h2"
-            text="Let's Build Something Amazing"
+            text="Inicia un programa con Agrufino"
             className="font-headline text-3xl md:text-4xl font-bold mb-4 tracking-tight"
           />
           <p className="text-lg text-muted-foreground mb-12">
-            Have a project in mind or just want to say hello? Drop me a line.
+            Este canal está reservado para alianzas corporativas con Opendex.
+            Si lideras una organización y quieres explorar un partnership estratégico, comparte el contexto y te contactaré.
           </p>
         </div>
 
@@ -100,7 +101,7 @@ const ContactSection = () => {
           <div className="contact-form-field">
             <Input
               {...register('name')}
-              placeholder="Your Name"
+              placeholder="Tu nombre"
               className="h-12 text-base bg-secondary border-border"
               aria-invalid={!!errors.name || !!state.errors?.name}
             />
@@ -112,7 +113,7 @@ const ContactSection = () => {
             <Input
               {...register('email')}
               type="email"
-              placeholder="Your Email"
+              placeholder="Tu correo"
               className="h-12 text-base bg-secondary border-border"
               aria-invalid={!!errors.email || !!state.errors?.email}
             />
@@ -123,7 +124,7 @@ const ContactSection = () => {
           <div className="contact-form-field">
             <Textarea
               {...register('message')}
-              placeholder="Your Message"
+              placeholder="Tu mensaje"
               rows={6}
               className="text-base bg-secondary border-border"
               aria-invalid={!!errors.message || !!state.errors?.message}

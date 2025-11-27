@@ -3,8 +3,31 @@
 import React, { useRef } from 'react';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { Button } from '@/components/ui/button';
-import { ArrowDown } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { ArrowDown, Play } from 'lucide-react';
+
+const stats = [
+  { label: 'Programas entregados', value: '320+' },
+  { label: 'Presupuestos de rendimiento cumplidos', value: '99.4%' },
+  { label: 'Mercados lanzados', value: '38' },
+];
+
+const modules = [
+  {
+    title: 'Sistema Operativo de Experiencias',
+    description:
+      'Tokens, tipografías y coreografías de contenido pensadas para perdurar más allá del lanzamiento.',
+  },
+  {
+    title: 'Capa Edge + IA',
+    description:
+      'Middleware, KV y servicios de IA embebidos para personalizar de forma segura a gran escala.',
+  },
+  {
+    title: 'Observabilidad y Rituales',
+    description:
+      'Telemetría, previas y cadencias de revisión que mantienen alineados a equipos distribuidos.',
+  },
+];
 
 const HeroSection = () => {
   const containerRef = useRef<HTMLElement>(null);
@@ -23,16 +46,10 @@ const HeroSection = () => {
         },
         0
       )
-        .from(
-          '.hero-subtitle',
-          { opacity: 0, y: 20, duration: 0.8, ease: 'power2.out' },
-          0.5
-        )
-        .from(
-          '.hero-buttons',
-          { opacity: 0, y: 20, duration: 0.8, ease: 'power2.out' },
-          0.7
-        );
+        .from('.hero-subtitle', { opacity: 0, y: 20, duration: 0.8, ease: 'power2.out' }, 0.5)
+        .from('.hero-buttons', { opacity: 0, y: 20, duration: 0.8, ease: 'power2.out' }, 0.7)
+        .from('.hero-metric', { opacity: 0, y: 30, stagger: 0.1, duration: 0.6 }, 0.95)
+        .from('.hero-module', { opacity: 0, y: 40, stagger: 0.12, duration: 0.6 }, 1.1);
     },
     { scope: containerRef }
   );
@@ -56,31 +73,62 @@ const HeroSection = () => {
       ref={containerRef}
       className="relative flex items-center justify-center min-h-screen w-full overflow-hidden"
     >
-      <div className="absolute inset-0 -z-10 bg-background">
-        <div className="absolute inset-0 bg-grid-white/[0.05] [mask-image:linear-gradient(to_bottom,white_20%,transparent_100%)]"></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
+      <div className="absolute inset-0 -z-10 bg-background hero-grid">
+        <div className="hero-gradient" />
+        <div className="orb top-24 left-10 w-40 h-40 bg-emerald-400/30" />
+        <div className="orb bottom-16 right-12 w-56 h-56 bg-purple-500/30" />
       </div>
-      
-      <div className="container mx-auto px-4 text-center">
-        <h1 className="hero-title font-headline text-6xl md:text-8xl lg:text-9xl font-bold tracking-tighter !leading-tight">
-          <span className="block overflow-hidden">{splitText('Crafting Digital')}</span>
-          <span className="block overflow-hidden text-transparent bg-clip-text bg-gradient-to-r from-gray-400 to-white">{splitText('Experiences')}</span>
-        </h1>
-        <p className="hero-subtitle mt-6 max-w-2xl mx-auto text-lg md:text-xl text-muted-foreground">
-          A passionate developer transforming complex problems into elegant,
-          performant, and intuitive web solutions.
-        </p>
-        <div className="hero-buttons mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Button size="lg" asChild>
-            <a href="#projects" onClick={e => handleScrollTo(e, '#projects')}>
-              View My Work
-            </a>
-          </Button>
-          <Button variant="ghost" size="lg" asChild>
-            <a href="#about" onClick={e => handleScrollTo(e, '#about')}>
-              More About Me <ArrowDown className="ml-2 h-4 w-4" />
-            </a>
-          </Button>
+
+      <div className="container mx-auto px-4">
+        <div className="relative mx-auto max-w-5xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-1 text-xs uppercase tracking-[0.4em] text-muted-foreground">
+            Agrufino Guzman · CEO de Opendex
+          </span>
+          <h1 className="hero-title mt-6 font-headline text-5xl md:text-7xl lg:text-[5.5rem] font-bold tracking-tight !leading-[1.05]">
+            <span className="block overflow-hidden">{splitText('Diseño')}</span>
+            <span className="block overflow-hidden text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-purple-200">
+              {splitText('Entrega. Escala.')}
+            </span>
+          </h1>
+          <p className="hero-subtitle mt-6 max-w-3xl mx-auto text-lg md:text-xl text-muted-foreground">
+            Lidero Opendex, donde diseñamos y operamos sistemas de producto propios con estándares de clase mundial:
+            narrativa editorial, rendimiento medible y confiabilidad edge potenciados por IA.
+          </p>
+          <div className="hero-buttons mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <Button size="lg" className="rounded-full px-8" asChild>
+              <a href="#projects" onClick={(e) => handleScrollTo(e, '#projects')}>
+                Ver iniciativas de Opendex
+              </a>
+            </Button>
+            <Button variant="ghost" size="lg" className="rounded-full px-8" asChild>
+              <a href="#about" onClick={(e) => handleScrollTo(e, '#about')}>
+                Filosofía y sistema <Play className="ml-2 h-4 w-4" />
+              </a>
+            </Button>
+            <Button variant="ghost" size="lg" className="rounded-full px-8" asChild>
+              <a href="#contact" onClick={(e) => handleScrollTo(e, '#contact')}>
+                Alianzas corporativas <ArrowDown className="ml-2 h-4 w-4" />
+              </a>
+            </Button>
+          </div>
+        </div>
+
+        <div className="mt-14 grid gap-6 md:grid-cols-3">
+          {stats.map((stat) => (
+            <div key={stat.label} className="hero-metric vercel-panel p-6 text-left">
+              <p className="text-xs uppercase tracking-[0.4em] text-muted-foreground">{stat.label}</p>
+              <p className="mt-3 text-3xl font-headline font-semibold">{stat.value}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {modules.map((module) => (
+            <div key={module.title} className="hero-module vercel-panel p-6 text-left">
+              <p className="text-sm font-semibold text-foreground">{module.title}</p>
+              <p className="mt-3 text-sm text-muted-foreground">{module.description}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
